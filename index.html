@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GowesBareng - Komunitas Sepeda & Lari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --orange-energetic: #FF8C00;
+            --dark-blue: #1A237E;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        .bg-orange { background-color: var(--orange-energetic) !important; }
+        .bg-dark-blue { background-color: var(--dark-blue) !important; }
+        .text-orange { color: var(--orange-energetic); }
+        .btn-orange { 
+            background-color: var(--orange-energetic); 
+            color: white; 
+            border: none;
+        }
+        .btn-orange:hover { 
+            background-color: #e67e00; 
+            color: white; 
+        }
+
+        .auth-card {
+            max-width: 400px;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .event-card {
+            border-left: 5px solid var(--orange-energetic);
+            transition: transform 0.2s;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        #appContent, #authSection {
+            display: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark-blue sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">GOWES<span class="text-orange">BARENG</span></a>
+            <div id="navUserActions" class="d-flex align-items-center">
+                </div>
+        </div>
+    </nav>
+
+    <div id="authSection" class="container">
+        <div class="auth-card card p-4 mt-5">
+            <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-login-tab" data-bs-toggle="pill" data-bs-target="#pills-login" type="button">Login</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-register-tab" data-bs-toggle="pill" data-bs-target="#pills-register" type="button">Daftar</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-login" role="tabpanel">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="loginEmail" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="loginPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-orange w-100">Masuk</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade" id="pills-register" role="tabpanel">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" id="regName" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="regEmail" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password (Min. 6 Karakter)</label>
+                            <input type="password" id="regPassword" class="form-control" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-orange w-100">Daftar Sekarang</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appContent" class="container py-4">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm p-4">
+                    <h4 class="mb-3 fw-bold">Buat Agenda</h4>
+                    <form id="eventForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Kegiatan</label>
+                            <input type="text" id="eventTitle" class="form-control" placeholder="Contoh: Gowes Santai CFD" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tanggal & Waktu</label>
+                            <input type="datetime-local" id="eventDate" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Titik Kumpul</label>
+                            <input type="text" id="eventLocation" class="form-control" placeholder="Lokasi MAPS" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deskripsi Rute</label>
+                            <textarea id="eventRoute" class="form-control" rows="3" placeholder="Jelaskan rute perjalanan..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark-blue text-white w-100">Posting Agenda</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold m-0">Agenda Mendatang</h4>
+                    <span class="badge bg-orange" id="eventCount">0 Acara</span>
+                </div>
+                <div id="eventList">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- DATA MANAGEMENT ---
+        const USERS_KEY = 'gowes_users';
+        const EVENTS_KEY = 'gowes_events';
+        const SESSION_KEY = 'gowes_session';
+
+        let users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+        let events = JSON.parse(localStorage.getItem(EVENTS_KEY)) || [];
+        let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
+
+        // --- AUTHENTICATION LOGIC ---
+        const authSection = document.getElementById('authSection');
+        const appContent = document.getElementById('appContent');
+        const navUserActions = document.getElementById('navUserActions');
+
+        function simpleHash(str) {
+            return btoa(str); // Simple encoding for demo purposes
+        }
+
+        function checkAuth() {
+            if (currentUser) {
+                authSection.style.display = 'none';
+                appContent.style.display = 'block';
+                navUserActions.innerHTML = `
+                    <span class="text-white me-3 d-none d-md-inline">Halo, <strong>${currentUser.name}</strong></span>
+                    <button class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+                `;
+                renderEvents();
+            } else {
+                authSection.style.display = 'block';
+                appContent.style.display = 'none';
+                navUserActions.innerHTML = '';
+            }
+        }
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (users.find(u => u.email === email)) {
+                alert('Email sudah terdaftar!');
+                return;
+            }
+
+            const newUser = { name, email, password: simpleHash(password) };
+            users.push(newUser);
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            alert('Registrasi berhasil! Silakan login.');
+            document.getElementById('pills-login-tab').click();
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = simpleHash(document.getElementById('loginPassword').value);
+
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+                checkAuth();
+                requestNotificationPermission();
+            } else {
+                alert('Email atau Password salah!');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem(SESSION_KEY);
+            currentUser = null;
+            checkAuth();
+        }
+
+        // --- EVENT LOGIC ---
+        document.getElementById('eventForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newEvent = {
+                id: Date.now(),
+                creator: currentUser.email,
+                title: document.getElementById('eventTitle').value,
+                date: document.getElementById('eventDate').value,
+                location: document.getElementById('eventLocation').value,
+                route: document.getElementById('eventRoute').value,
+                attendees: [currentUser.email] // Creator automatically joins
+            };
+
+            events.push(newEvent);
+            saveEvents();
+            document.getElementById('eventForm').reset();
+            renderEvents();
+            alert('Agenda berhasil dibuat!');
+        });
+
+        function saveEvents() {
+            // Sort events by date (chronological)
+            events.sort((a, b) => new Date(a.date) - new Date(b.date));
+            localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+        }
+
+        function toggleJoin(eventId) {
+            const event = events.find(e => e.id === eventId);
+            const index = event.attendees.indexOf(currentUser.email);
+
+            if (index === -1) {
+                event.attendees.push(currentUser.email);
+                alert(`Berhasil ikut! Acara "${event.title}" telah ditambahkan ke jadwal Anda.`);
+            } else {
+                event.attendees.splice(index, 1);
+            }
+            saveEvents();
+            renderEvents();
+        }
+
+        function renderEvents() {
+            const container = document.getElementById('eventList');
+            document.getElementById('eventCount').innerText = `${events.length} Acara`;
+            
+            if (events.length === 0) {
+                container.innerHTML = `
+                    <div class="card empty-state">
+                        <p>Belum ada agenda. Yuk, buat agenda pertama!</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = events.map(event => {
+                const isJoined = event.attendees.includes(currentUser.email);
+                const eventDate = new Date(event.date).toLocaleString('id-ID', { 
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' 
+                });
+
+                return `
+                    <div class="card mb-3 shadow-sm event-card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h5 class="fw-bold text-dark-blue mb-1">${event.title}</h5>
+                                    <p class="text-muted small mb-2">
+                                        <i class="bi bi-calendar-event"></i> ${eventDate} <br>
+                                        <i class="bi bi-geo-alt"></i> <strong>Titik Kumpul:</strong> ${event.location}
+                                    </p>
+                                    <p class="mb-3">${event.route}</p>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-light text-dark border me-2">
+                                            ${event.attendees.length} Peserta
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                    <button onclick="toggleJoin(${event.id})" class="btn ${isJoined ? 'btn-outline-danger' : 'btn-orange'} w-100">
+                                        ${isJoined ? 'Batal Ikut' : 'Ikut Sekarang'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- NOTIFICATION SIMULATION ---
+        function requestNotificationPermission() {
+            if ("Notification" in window) {
+                Notification.requestPermission();
+            }
+        }
+
+        // Simulasi pengecekan pengingat (H-1)
+        function checkReminders() {
+            const now = new Date();
+            const tomorrow = new Date(now.getTime() + (24 * 60 * 60 * 1000));
+
+            events.forEach(event => {
+                const eventDate = new Date(event.date);
+                if (event.attendees.includes(currentUser?.email)) {
+                    // Jika selisih waktu kurang dari 24 jam dan belum lewat
+                    if (eventDate > now && eventDate <= tomorrow) {
+                        if (Notification.permission === "granted") {
+                            new Notification("Pengingat GowesBareng", {
+                                body: `Agenda "${event.title}" akan dimulai besok di ${event.location}!`,
+                                icon: "https://cdn-icons-png.flaticon.com/512/3163/3163181.png"
+                            });
+                        }
+                    }
+                }
+            });
+        }
+
+        // Jalankan saat load
+        checkAuth();
+        setInterval(checkReminders, 60000); // Cek setiap menit
+
+    </script>
+</body>
+</html>
